@@ -26,7 +26,8 @@ const SKIPPED = new Set(
 );
 
 // arXiv joins plain words with OR, so "reinforcement learning" would bring any
-// paper with either word. Ask for all of them, and keep "quoted phrases" whole.
+// paper with either word. Ask for all of them, and keep "quoted phrases" and
+// words with a hyphen whole.
 // A query already in arXiv's own syntax (au:hinton, a AND b) goes as it is.
 export function searchQuery(text) {
   if (/\b(ti|au|abs|co|jr|cat|rn|id|all):|\b(AND|OR|ANDNOT)\b/.test(text)) {
@@ -41,7 +42,7 @@ export function searchQuery(text) {
     .filter(Boolean);
   const useful = terms.filter(term => !SKIPPED.has(term.toLowerCase()));
   return (useful.length ? useful : terms)
-    .map(term => `all:${term}`)
+    .map(term => (/^[^"].*-/.test(term) ? `all:"${term}"` : `all:${term}`))
     .join(' AND ');
 }
 

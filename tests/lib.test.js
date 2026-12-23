@@ -63,6 +63,10 @@ test('a search asks for every word, and leaves arXiv syntax alone', () => {
     searchQuery('"sensor faults" for robots'),
     'all:"sensor faults" AND all:robots'
   );
+  assert.equal(
+    searchQuery('in-context learning'),
+    'all:"in-context" AND all:learning'
+  );
   assert.equal(searchQuery('au:hinton'), 'au:hinton');
   assert.equal(searchQuery('the'), 'all:the');
 });
