@@ -1,41 +1,11 @@
-# Website
+# Research Assistant docs
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
-
-## Installation
+The documentation for [Research-Assistant](https://github.com/Fane-Nathan/Research-Assistant), built with Docusaurus and served at [cag-portfolio.vercel.app/docs](https://cag-portfolio.vercel.app/docs/).
 
 ```bash
-yarn
+npm install
+npm start       # preview while you write
+npm run build   # fails on a broken link
 ```
 
-## Local Development
-
-```bash
-yarn start
-```
-
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
-
-## Build
-
-```bash
-yarn build
-```
-
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
-
-## Deployment
-
-Using SSH:
-
-```bash
-USE_SSH=true yarn deploy
-```
-
-Not using SSH:
-
-```bash
-GIT_USER=<Your GitHub username> yarn deploy
-```
-
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+The pages are in `docs/`, and their order is in `sidebars.ts`. These docs used to live in their own repository, research-assistant-docs, and its history came along with them.

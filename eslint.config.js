@@ -16,10 +16,10 @@ export default [
     ]
   },
   {
-    files: ['src/**/*.{js,jsx}'],
+    files: ['src/**/*.{js,jsx}', 'api/*.js', 'tests/*.js'],
     languageOptions: {
       ecmaVersion: 2020,
-      globals: globals.browser,
+      globals: { ...globals.browser, ...globals.node },
       parserOptions: {
         ecmaVersion: 'latest',
         ecmaFeatures: { jsx: true },
@@ -37,7 +37,8 @@ export default [
         'warn',
         { allowConstantExport: true },
       ],
-      'no-unused-vars': 'warn',
+      // Components used only in JSX start with a capital and look unused to ESLint.
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z]' }],
       'no-console': 'off',
     },
   },

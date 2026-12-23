@@ -30,7 +30,17 @@ function WaveAnimation() {
     );
     camera.position.z = 1000;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    // The waves are decoration. Without WebGL, leave the plain background and
+    // keep the rest of the page working.
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      return undefined;
+    }
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
     renderer.setClearColor(0x000000, 0); // Transparent background
     renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
     currentMount.appendChild(renderer.domElement);
@@ -70,13 +80,12 @@ function WaveAnimation() {
 
     const particleTexture = createCircleTexture();
 
-    // --- MODIFICATION: Adjust material for maximum visibility ---
     const material = new THREE.PointsMaterial({
-      size: 25, // Even larger size for debugging
+      size: 25,
       blending: THREE.AdditiveBlending,
       transparent: true,
-      opacity: 0.5, // Full opacity for debugging
-      sizeAttenuation: true, // Disable size attenuation for consistent size
+      opacity: 0.5,
+      sizeAttenuation: true,
       map: particleTexture,
       vertexColors: true,
     });
@@ -128,8 +137,9 @@ function WaveAnimation() {
     window.addEventListener('resize', onWindowResize);
 
     let count = 0;
+    let frame = 0;
     const animate = () => {
-      requestAnimationFrame(animate);
+      if (!reduceMotion) frame = requestAnimationFrame(animate);
 
       // Enhanced camera movement for more responsive feel
       camera.position.x += (mouseX - camera.position.x) * 0.0001;
@@ -241,13 +251,16 @@ function WaveAnimation() {
     animate();
 
     return () => {
+      cancelAnimationFrame(frame);
       document.removeEventListener('mousemove', onDocumentMouseMove);
       document.removeEventListener('click', onDocumentClick);
       window.removeEventListener('resize', onWindowResize);
       window.rippleEffect = null; // Clean up ripple effect
-      if (currentMount) {
-        currentMount.removeChild(renderer.domElement);
-      }
+      geometry.dispose();
+      material.dispose();
+      particleTexture.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
     };
   }, []);
 
