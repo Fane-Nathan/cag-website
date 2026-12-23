@@ -1,6 +1,6 @@
 // Vercel function: searches arXiv and returns JSON.
 // arXiv's own API sends no CORS headers, so a browser can't call it directly.
-import { parseFeed, readParams } from '../src/lib/arxiv.js';
+import { parseFeed, readParams, searchQuery } from '../src/lib/arxiv.js';
 
 export default async function handler(req, res) {
   const params = readParams(req.query ?? {});
@@ -12,7 +12,7 @@ export default async function handler(req, res) {
   }
 
   const url = `https://export.arxiv.org/api/query?${new URLSearchParams({
-    search_query: `all:${params.query}`,
+    search_query: searchQuery(params.query),
     start: String(params.start),
     max_results: String(params.max),
     sortBy: params.sort,

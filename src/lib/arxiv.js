@@ -20,6 +20,31 @@ export function readParams({ q, max, start, sort }) {
   };
 }
 
+// Words arXiv doesn't index. Asking for one of them can empty the results.
+const SKIPPED = new Set(
+  'a an and as at by for from in is of on or the to with'.split(' ')
+);
+
+// arXiv joins plain words with OR, so "reinforcement learning" would bring any
+// paper with either word. Ask for all of them, and keep "quoted phrases" whole.
+// A query already in arXiv's own syntax (au:hinton, a AND b) goes as it is.
+export function searchQuery(text) {
+  if (/\b(ti|au|abs|co|jr|cat|rn|id|all):|\b(AND|OR|ANDNOT)\b/.test(text)) {
+    return text;
+  }
+  const terms = (text.match(/"[^"]+"|[^\s"]+/g) ?? [])
+    .map(term =>
+      term.startsWith('"')
+        ? term
+        : term.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}+#]+$/gu, '')
+    )
+    .filter(Boolean);
+  const useful = terms.filter(term => !SKIPPED.has(term.toLowerCase()));
+  return (useful.length ? useful : terms)
+    .map(term => `all:${term}`)
+    .join(' AND ');
+}
+
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
 
 const decode = text =>

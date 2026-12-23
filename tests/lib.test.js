@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { parseFeed, readParams } from '../src/lib/arxiv.js';
+import { parseFeed, readParams, searchQuery } from '../src/lib/arxiv.js';
 import { markdownToHtml } from '../src/lib/markdown.js';
 
 const FEED = `<?xml version="1.0" encoding="UTF-8"?>
@@ -52,6 +52,19 @@ test('search settings are checked and limited', () => {
       sort: 'relevance',
     }
   );
+});
+
+test('a search asks for every word, and leaves arXiv syntax alone', () => {
+  assert.equal(
+    searchQuery('attention is all you need?'),
+    'all:attention AND all:all AND all:you AND all:need'
+  );
+  assert.equal(
+    searchQuery('"sensor faults" for robots'),
+    'all:"sensor faults" AND all:robots'
+  );
+  assert.equal(searchQuery('au:hinton'), 'au:hinton');
+  assert.equal(searchQuery('the'), 'all:the');
 });
 
 test('HTML in an answer is shown as text, never run', () => {
