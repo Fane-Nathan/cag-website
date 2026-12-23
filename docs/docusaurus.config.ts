@@ -13,8 +13,9 @@ const config: Config = {
   trailingSlash: true,
 
   onBrokenLinks: 'throw',
+
+  markdown: { hooks: { onBrokenMarkdownLinks: 'throw' } },
   onBrokenAnchors: 'throw',
-  onBrokenMarkdownLinks: 'throw',
 
   presets: [
     [
