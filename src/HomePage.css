@@ -601,3 +601,18 @@
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
 }
+
+@media (max-width: 768px) {
+  #home {
+    justify-content: flex-start;
+    padding: 6rem 1.5rem 2rem;
+  }
+
+  #home h1 {
+    font-size: 2.5rem;
+  }
+
+  .demo-container {
+    padding: 5rem 1rem 2rem;
+  }
+}
