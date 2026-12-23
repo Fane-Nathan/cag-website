@@ -1,46 +1,28 @@
-name: Continuous Integration
+name: CI
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
-    
-    strategy:
-      matrix:
-        node-version: [16.x, 18.x, 20.x]
-        
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-      
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v4
-      with:
-        node-version: ${{ matrix.node-version }}
-        cache: 'npm'
-        
-    - name: Install dependencies
-      run: npm ci
-      
-    - name: Clean ESLint cache
-      run: rm -f .eslintcache
-      
-    - name: Run linting
-      run: npm run lint --if-present
-      
-    - name: Run tests
-      run: npm run test --if-present
-      
-    - name: Build project
-      run: npm run build
-      
-    - name: Check build size
-      run: |
-        echo "Build completed successfully!"
-        ls -la dist/
-        du -sh dist/
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            docs/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      # Builds the site and the docs. The docs build fails on a broken link.
+      - run: npm run build:all

@@ -1,60 +1,31 @@
-# CAG System Website
+# CAG website and Research Assistant docs
 
-A modern, responsive website for the Cache-Augmented Generation (CAG) System featuring beautiful glassmorphism design.
+One repository, two parts, one deployment:
 
-## Features
+- **The site**, at [cag-portfolio.vercel.app](https://cag-portfolio.vercel.app/): explains [CAG-Project](https://github.com/Fane-Nathan/CAG-Project), searches arXiv, and has a sandbox for a CAG server running on your own computer. Built with React and Vite.
+- **The docs**, at [cag-portfolio.vercel.app/docs](https://cag-portfolio.vercel.app/docs/): the guide to [Research-Assistant](https://github.com/Fane-Nathan/Research-Assistant). Built with Docusaurus, in `docs/`.
 
-- Modern Glassmorphism UI with frosted glass effects
-- Responsive Design for desktop and mobile
-- Interactive ArXiv research and CAG system demos
-- Blue gradient theme with elegant styling
-- Performance optimized with fast loading
+## Run it
 
-## Tech Stack
+You need Node.js 20 or newer.
 
-- React 18 with modern hooks
-- Vite for fast development and building
-- CSS3 with advanced glassmorphism effects
-- Three.js for interactive animations
-
-## Getting Started
-
-### Prerequisites
-- Node.js (v16 or higher)
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/Fane-nathan/cag-website.git
-cd cag-website
-```
-
-2. Install dependencies:
 ```bash
 npm install
+npm run dev          # the site
+npm --prefix docs install
+npm --prefix docs start   # the docs
 ```
 
-3. Start development server:
+The arXiv search is a Vercel function in `api/`, so `npm run dev` doesn't serve it. Use `npx vercel dev` to try it on your computer.
+
+The sandbox needs [CAG-Project](https://github.com/Fane-Nathan/CAG-Project) running at `http://localhost:8000`. If yours has another address, copy `.env.example` to `.env` and change it there.
+
+## Check and build
+
 ```bash
-npm run dev
+npm run lint
+npm test
+npm run build:all    # both parts, into dist/
 ```
 
-4. Open http://localhost:5173 in your browser
-
-## Build for Production
-
-```bash
-npm run build
-```
-
-## Deployment
-
-Can be deployed to Vercel, Netlify, GitHub Pages, or any static hosting service.
-
-## Contact
-
-Felix Nathaniel - felnat.surjo@gmail.com
-
-Project Link: https://github.com/Fane-nathan/cag-website
+Vercel runs `build:all` and publishes every push to `main`.

@@ -43,7 +43,8 @@ nav {
   align-items: center;
 }
 
-.navbar-nav button {
+.navbar-nav button,
+.navbar-nav a {
   position: relative;
   background: none;
   border: none;
@@ -54,9 +55,11 @@ nav {
   cursor: pointer;
   transition: all 0.3s ease;
   border-radius: 6px;
+  text-decoration: none;
 }
 
-.navbar-nav button:hover {
+.navbar-nav button:hover,
+.navbar-nav a:hover {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.1);
 }
@@ -98,7 +101,8 @@ nav {
     justify-content: center;
   }
 
-  .navbar-nav button {
+  .navbar-nav button,
+  .navbar-nav a {
     font-size: 0.9rem;
     padding: 0.4rem 0.8rem;
   }

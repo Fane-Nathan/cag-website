@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 .eslintcache
 .vercel
+
+.env
+docs/build
+docs/.docusaurus

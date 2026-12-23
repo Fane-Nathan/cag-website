@@ -6,36 +6,34 @@
     
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     
     <!-- Meta tags -->
     <meta name="theme-color" content="#1e3a8a" />
     <meta name="msapplication-TileColor" content="#1e3a8a" />
-    <meta name="description" content="Cache-Augmented Generation System - AI-powered research and content analysis" />
+    <meta name="description" content="CAG: ask a question about a web page and get a cached answer. With arXiv search and the Research Assistant docs." />
     
     <title>CAG System - Cache-Augmented Generation</title>
-  </head>
-  <style>
-    body {
-      background: linear-gradient(to bottom, #00144d 0%, #000000 100%);
-      background-attachment: fixed;
-      animation: fadeInAnimation ease 1.2s;
-      animation-iteration-count: 1;
-      animation-fill-mode: forwards;
+    <style>
+      body {
+        background: linear-gradient(to bottom, #00144d 0%, #000000 100%);
+        background-attachment: fixed;
+        animation: fadeInAnimation ease 1.2s;
+        animation-iteration-count: 1;
+        animation-fill-mode: forwards;
+          }
+          @keyframes fadeInAnimation {
+        0% {
+          opacity: 0;
         }
-        @keyframes fadeInAnimation {
-      0% {
-        opacity: 0;
+        100% {
+          opacity: 1;
+        }
       }
-      100% {
-        opacity: 1;
-      }
-    }
-  </style>
+    </style>
+  </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="src/main.jsx"></script>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
